@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elisa's sourdough</title>
+<meta name="claude:search" content="A phone-friendly beginner's guide to baking one loaf of sourdough, shown one phase per screen. The baker ticks off steps, sees what time each wait ends, and returns to the same phase after closing the page. A cartoon mole and robin keep the baker company, answer taps and share the finished loaf. Each tick sets off a small starburst, and each finished phase a big one. Also a bread recipe, baking checklist and step-by-step kitchen companion.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111d33);--ink:light-dark(#14264a,#eaf0fb);--soft:light-dark(#dfeafa,#1c2e50);--blue:light-dark(#1f4e9e,#16386f);--link:light-dark(#1f4e9e,#a9c8f7);--crust:light-dark(#a84a14,#f0a05c);--line:light-dark(#b9cbe6,#3a5078)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,46px)}h2{font-size:24px}p{margin:0}
+.in{max-width:680px;margin:auto;padding-inline:18px}
+button{font:700 18px/1.2 Figtree,system-ui,sans-serif;min-height:52px;padding:10px 20px;border:2px solid var(--link);border-radius:14px;background:var(--bg);color:var(--link);cursor:pointer}
+button.go{background:var(--link);color:var(--bg)}
+:focus-visible{outline:3px solid var(--crust);outline-offset:3px}h1:focus{outline:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{overflow:hidden;background:var(--blue);color:#fff;padding-top:26px}
+.hero svg{display:block;width:100%;max-width:330px;height:auto;margin:6px auto 0}
+.hero p{margin-top:8px}
+.now{padding:20px 0}.now .go{width:100%;margin-top:14px}
+.now h2{margin-bottom:4px}
+ol{list-style:none;margin:8px 0 28px;padding:0}
+ol button{display:flex;gap:14px;align-items:center;width:100%;text-align:start;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--ink);padding:12px 4px}
+ol small{display:block;font-weight:400;font-size:15px}
+ol i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--link);display:grid;place-items:center;font-style:normal;color:var(--link)}
+ol .done i{background:var(--link);color:var(--bg)}ol .cur{background:var(--soft)}
+.top{background:var(--blue);color:#fff;padding:10px 0 14px}
+.top .in>div:first-child{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.top button{min-height:44px;padding:6px 14px;background:transparent;color:#fff;border-color:#fff;font-size:16px}
+.bar{display:flex;gap:4px;margin-top:12px}.bar b{flex:1;height:7px;border-radius:4px;background:#ffffff4d}.bar .on{background:#fff}
+.step{padding-block:22px 28px}
+.top{padding-bottom:0;overflow:hidden}
+.say{position:relative;background:#fff;color:#14264a;border-radius:16px;padding:10px 16px;margin-top:14px;min-height:76px;font-size:16px;line-height:1.4}
+.say b{display:block}
+.say::after{content:"";position:absolute;bottom:-11px;left:19%;border:solid transparent;border-width:12px 11px 0;border-top-color:#fff}
+.say.pip::after{left:79%}
+.scene{display:block;width:100%;height:auto;max-height:230px;overflow:visible;margin-top:8px}
+.hero .scene{max-width:none;margin:8px auto 0;max-height:270px}
+[data-who]{cursor:pointer;-webkit-tap-highlight-color:transparent}[data-who]:focus:not(:focus-visible),[data-slice]:focus:not(:focus-visible){outline:0}[data-who]:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12px}
+.hop{animation:hop .5s ease-out 2}
+@keyframes hop{40%{transform:translateY(-14px)}}
+.steam{animation:up 3s ease-in-out infinite alternate}@keyframes up{to{transform:translateY(-6px)}}
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+#fx>*{position:absolute;left:0;top:0;will-change:transform,opacity}
+#fx b{font:700 30px/1 Gabarito,sans-serif;color:var(--crust);white-space:nowrap;-webkit-text-stroke:6px var(--bg);paint-order:stroke fill}
+#fx b.big{font-size:min(42px,9.5vw)}
+html{scroll-padding:180px 0 90px}
+#mini{position:fixed;inset:0 0 auto;z-index:5;background:var(--blue);overflow:hidden;visibility:hidden;box-shadow:0 3px 12px #0a173566}
+#mini.on{visibility:visible}
+#mini .say{min-height:0;margin-top:8px;padding:7px 14px;font-size:15px;line-height:1.3}
+#mini .say b{display:none}
+#mini .say::after{left:calc(50% - 90px)}#mini .say.pip::after{left:calc(50% + 62px)}
+#mini .scene{height:90px;margin-top:8px}
+@media(max-height:480px){#mini{display:none}}
+.who{font:700 23px/1.15 Gabarito,sans-serif}.who small{display:block;font:600 15px/1.3 Figtree,sans-serif;margin-top:2px}
+.hint{font-size:15px;opacity:.8;margin-bottom:10px}
+.time{color:var(--crust);font-weight:700;margin:6px 0 12px}
+label{display:flex;gap:14px;align-items:flex-start;padding:11px 0;min-height:48px;cursor:pointer}
+input{appearance:none;flex:none;width:30px;height:30px;margin:0;border:2px solid var(--link);border-radius:8px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+input:checked{background:var(--link)}
+input:checked::after{content:"";width:8px;height:15px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:checked+span{opacity:.65}
+.wait{border:2px solid var(--crust);border-radius:14px;padding:14px 16px;margin:4px 0 12px}
+.wait b{display:block;font:700 24px/1.15 Gabarito,sans-serif;color:var(--crust)}
+.wait small{display:block;font-size:15px;margin-top:4px}
+.wait button{min-height:44px;font-size:15px;padding:6px 12px;margin-top:10px}
+.wait:empty{display:none}
+.hot{background:#b3261e;color:#fff;border-radius:14px;padding:14px 16px;margin:4px 0 8px;font-weight:600}
+.ready,.why{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px}
+.ready b,.why b{display:block}
+nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+nav .in{display:flex;gap:10px}nav .go{flex:1}
+dl{margin:10px 0 28px}dt{font-weight:700;margin-top:12px}dd{margin:0}
+.foot{padding-bottom:32px}.warn{font-weight:600;color:var(--crust);padding-top:16px}
+</style>
+<div id="fx" aria-hidden="true"></div>
+<div id="app"><div class="hero"><div class="in"><h1>Elisa's first sourdough loaf</h1><p>Loading your bread…</p></div></div></div>
+<template id="loaf"><svg class="scene" viewBox="0 -62 480 362" >
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e79a4b"/><stop offset="1" stop-color="#a94f1c"/></linearGradient><clipPath id="c"><path d="M62 212C54 118 138 48 242 48s186 70 178 164c-3 34-52 46-178 46S65 246 62 212Z"/></clipPath></defs>
+<path d="M14 214 446 190l30 82L40 300H0Z" fill="#fff"/><path d="m40 213 20 86M66 211l20 87M396 193l26 83M420 192l28 82" stroke="#d8412f" stroke-width="7"/>
+<ellipse cx="256" cy="254" rx="186" ry="20" fill="#14264a" opacity=".3"/>
+<path d="M62 212C54 118 138 48 242 48s186 70 178 164c-3 34-52 46-178 46S65 246 62 212Z" fill="url(#g)"/>
+<g clip-path="url(#c)"><path d="M60 230c90 30 250 34 370-50v90H60Z" fill="#7d3510" opacity=".45"/>
+<path d="M120 172C170 96 280 70 356 104c-54 8-160 34-236 68Z" fill="#fbe3b8"/><path d="M120 172C196 138 302 112 356 104c-60 26-160 50-236 68Z" fill="#d98a42"/>
+<g stroke="#fff3dc" stroke-width="7" stroke-linecap="round" opacity=".75" fill="none"><path d="M96 150c14-34 40-60 72-76M150 206c70-10 150-30 214-66M176 232c70-8 140-26 200-60"/></g></g>
+</svg></template>
+<script>
+{
+// Each phase: title, how long, why, ready sign, steps [id, text, wait minutes from, to], warning
+const P=[
+{t:"Get everything ready",d:"10 minutes",w:"With everything weighed and in reach, you won't have to search for things with sticky hands.",r:"Every item is on the counter.",s:[
+["i1","<b>550 g</b> strong white bread flour: 50 g for the starter, 500 g for the dough"],["i2","<b>400 g</b> lukewarm water: 50 g for the starter, 350 g for the dough. Warm it just before you use it."],["i3","<b>50 g</b> starter from the fridge"],["i4","<b>10 g</b> salt"],
+["t1","Kitchen scale"],["t2","Jar and a rubber band"],["t3","Big mixing bowl, and a second bowl"],["t4","Clean tea towel and baking paper"],["t5","Heavy pot with a lid, oven-safe to 250°C (480°F)"],["t6","Sharp knife, thick oven gloves, cooling rack"]]},
+{t:"Feed the starter",d:"5 minutes of work, then 4–6 hours of waiting",w:"The starter holds live yeast and friendly bacteria. The yeast makes the gas that lifts the bread, and the bacteria give the sour taste. In the fridge they get sleepy and hungry, and fresh flour wakes them up.",r:"The starter is bubbly and has doubled in size.",s:[
+["s1-0","Mix 50 g starter, 50 g flour and 50 g lukewarm water in a jar."],["s1-1","Put a rubber band around the jar at the level of the mix, so you can see it grow."],["s1-2","Put the jar somewhere warm.",240,360],["s1-3","When it has doubled, set aside 100 g for the bread. Keep the rest in the fridge and feed it weekly."]]},
+{t:"Mix the dough",d:"10 minutes of work and a 30-minute rest",w:"Wet flour forms gluten, a stretchy net that traps gas. The rest lets this start by itself. Salt adds flavour, tightens the net and stops the yeast from racing.",r:"The salt is mixed in and you can't feel any grains.",s:[
+["s2-0","Stir 350 g lukewarm water and the 100 g starter together in the big bowl."],["s2-1","Mix in 500 g flour until no dry bits remain. Rough and sticky is fine."],["s2-2","Cover the bowl and let it rest.",30],["s2-3","After the rest, add the salt and squeeze it in with wet hands."]]},
+{t:"Stretch and fold",d:"4 short sets, 30 minutes apart",w:"This replaces kneading. Each fold strengthens the gluten net, so the loaf rises up instead of spreading out. The breaks let the dough relax, because tight dough tears.",r:"The dough feels smoother and holds together better.",s:[
+["s3-0","<b>Set 1.</b> With a wet hand, pull one edge up and fold it over the middle. Turn the bowl and repeat on all 4 sides. Cover.",30],["s3-1","<b>Set 2.</b> Do the same on all 4 sides. Cover.",30],["s3-2","<b>Set 3.</b> Do the same again. Cover.",30],["s3-3","<b>Set 4.</b> One last time. Cover."]]},
+{t:"Let the dough rise",d:"5–8 hours in total, counted from when the starter went into the dough",w:"Bakers call this bulk fermentation. Most of the gas and flavour develop now. Too short gives a dense loaf, and too long gives a flat one. Warm kitchens speed it up and cool ones slow it down, so watch the dough, not the clock.",r:"The dough is about 50% bigger, puffy and jiggly, with some bubbles.",from:["s2-0",300,480],s:[
+["s4-a","Leave the covered dough alone, ideally at 21–24°C (70–75°F)."],["s4-b","Check that it looks ready. If not, give it another 30 minutes and look again."]]},
+{t:"Shape the loaf",d:"5 minutes",w:"A tight outer skin holds the loaf together and helps it rise upwards. Be gentle, to keep the gas inside.",r:"The top looks smooth and feels tight.",s:[
+["s5-0","Tip the dough onto a lightly floured counter."],["s5-1","Fold the edges into the middle, then flip it over."],["s5-2","Drag it gently towards you until the top is tight."]]},
+{t:"Rest it overnight",d:"8–16 hours in the fridge",w:"Bakers call this the final proof. Shaping knocks out some gas, and this rest lets the dough puff up again. The cold slows the yeast while flavour keeps building. Cold dough is also easier to cut.",r:"It has had at least 8 hours. Leave it in the fridge until the oven is hot.",s:[
+["s6-0","Line a bowl with a well-floured tea towel."],["s6-1","Put the dough in, smooth side down."],["s6-2","Cover it and put it in the fridge.",480,960]]},
+{t:"Bake",d:"45 minutes to heat the oven, then 40–45 minutes to bake",w:"Strong heat gives the bread one last big rise. The lid traps steam, which keeps the crust soft while it grows. Without the lid it turns brown and crisp. The cut shows the bread where to open.",r:"The crust is deep brown.",h:"The pot and lid are dangerously hot. Wear thick oven gloves every time you touch them.",s:[
+["b1","Put the empty pot, with its lid, in the oven. Heat to 250°C (480°F).",45],["b2","Turn the cold dough onto baking paper. Cut one line across the top, about 1 cm deep."],["b3","Holding the paper, lower the dough into the hot pot. Put the lid on and the pot back in the oven.",20],["b4","Take the lid off. Lower the oven to 230°C (450°F) and keep baking.",20,25],["b5","Take the bread out and turn the oven off."]]},
+{t:"Let it cool",d:"At least 1 hour",w:"The inside is still setting as it cools. If you cut too early, it turns gummy.",r:"It no longer feels warm.",s:[
+["s8-0","Put the loaf on a rack, so air reaches the bottom and keeps it crisp.",60],["s8-1","Slice it and enjoy!"]]}];
+const last=P.length-1,app=document.getElementById('app'),loafSvg=document.getElementById('loaf').innerHTML,KEY='sourdough-v2';
+let S={at:0,t:{},done:{}},can=true,view='home',hello=false;
+try{
+ const raw=localStorage.getItem(KEY);
+ if(raw)S={...S,...JSON.parse(raw)};
+ else for(const id of JSON.parse(localStorage.getItem('sourdough-ticks')||'[]'))if(/^([it]|s[123568]-)/.test(id))S.t[id]=1;
+ localStorage.setItem(KEY,JSON.stringify(S));
+}catch{can=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{can=false}window.claude?.hot?.snapshot?.(()=>({S,view}))};
+const begun=()=>S.at>0||Object.keys(S.t).length>0;
+const name=n=>n?`Phase ${n}`:'Before you start';
+
+// Morris the mole and Pip the robin
+const mole=(x,y,k=1,nap)=>`<g transform="translate(${x} ${y}) scale(${k})"><g data-who="morris" role="button" tabindex="0" aria-label="Morris the mole">
+<path d="M-40 14C-46-56-26-88 0-88S46-56 40 14Z" fill="#544a66"/><path d="M14-85C34-74 44-44 40 14H20C30-30 28-62 14-85Z" fill="#40384f"/>
+<path d="M-20-82c-16-4-14-26 2-25 4-14 28-14 32 0 17-2 19 20 4 25l-2 10h-34Z" fill="#fff"/><path d="M-18-80q17 7 34 0l-1 8q-16 6-32 0Z" fill="#cfdcf0"/>
+<ellipse cx="13" cy="-44" rx="24" ry="14" fill="#75698a"/><ellipse cx="35" cy="-47" rx="9" ry="8" fill="#f59aa5"/><circle cx="33" cy="-50" r="2.5" fill="#fff"/>
+${nap?'<path d="M-8-60q5 5 10 0M12-62q5 5 10 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="34" y="-72" fill="#fff" font-size="17" font-weight="700">z</text><text x="46" y="-88" fill="#fff" font-size="22" font-weight="700">z</text>':'<circle cx="-3" cy="-61" r="4" fill="#16111f"/><circle cx="17" cy="-63" r="4" fill="#16111f"/><circle cx="-2" cy="-62.500" r="1.400" fill="#fff"/><circle cx="18" cy="-64.500" r="1.400" fill="#fff"/>'}
+<path d="M8-35q8 6 16 0" stroke="#2d2639" stroke-width="2.500" fill="none" stroke-linecap="round"/></g></g>`;
+const paws=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#f59aa5" stroke="#fff" stroke-width="2.500" stroke-linecap="round">${[-27,27].map(a=>`<ellipse cx="${a}" cy="1" rx="13" ry="9" stroke="none"/><path d="M${a-8} 6v6M${a} 8v6M${a+8} 6v6"/>`).join('')}</g>`;
+const bird=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><g data-who="pip" role="button" tabindex="0" aria-label="Pip the robin">
+<path d="M-6-12V0h-7M6-12V0h-7" stroke="#e8a52c" stroke-width="3" fill="none"/><path d="M18-36 52-46 46-32 20-20Z" fill="#5d4029"/>
+<path d="M-24-48C-22-70 8-74 16-54 30-44 30-10 0-9-24-9-30-28-24-48Z" fill="#8a6544"/><path d="M-24-50C-14-60-2-52 0-38S-8-14-14-13C-27-20-29-34-24-50Z" fill="#ee6331"/>
+<path d="M-15-13C-6-22 6-20 8-10 2-8-8-8-15-13Z" fill="#fff"/><path d="M2-42C18-46 28-34 30-20 14-16 2-24 2-42Z" fill="#6b4b30"/>
+<path d="m-24-53-15 6 16 4Z" fill="#f7bf3c"/><circle cx="-12" cy="-55" r="4" fill="#16111f"/><circle cx="-13" cy="-56.500" r="1.400" fill="#fff"/></g></g>`;
+const steam=(x,y)=>`<path class="steam" d="M${x-16} ${y}q-8-10 0-20t0-18M${x+4} ${y}q-8-10 0-20t0-18M${x+24} ${y}q-8-10 0-20t0-18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`;
+const bowl=(h,towel)=>`<ellipse cx="180" cy="100" rx="50" ry="${h}" fill="#f6dfb4"/><path d="M150 ${98-h*.55}q12-${h*.3} 30-${h*.32}" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/><path d="M122 96h116c0 34-24 50-58 50s-58-16-58-50Z" fill="#d8412f"/><path d="M200 146c24-6 38-22 38-50h-16c0 26-8 42-22 50Z" fill="#a92c1e"/>${towel?'<path d="M112 88q68-16 136 0l6 26-18-6-16 8-18-6-22 8-22-8-18 6-16-8-18 6Z" fill="#fff"/><path d="m140 84-3 24M180 80v24M220 84l3 24" stroke="#5b8bd6" stroke-width="5"/>':''}`;
+const bread=(cut)=>`<path d="M118 134C114 96 146 74 182 74s68 22 62 60c-2 12-20 14-62 14s-62-2-64-14Z" fill="#cf7a34"/><path d="M118 134c30 8 90 8 126-8 2 18-14 22-62 22s-62-2-64-14Z" fill="#96491a"/><path d="M140 116c18-26 54-34 82-22-24 2-56 10-82 22Z" fill="#fbe3b8"/>${cut?'<path d="M228 146c-4-34 2-50 18-50s22 18 18 50Z" fill="#a8551f"/><path d="M233 144c-3-28 1-42 13-42s17 14 14 42Z" fill="#fbe3b8"/>':''}`;
+const prop=n=>{const ids=P[n].s.map(x=>x[0]),g=ids.filter(i=>S.t[i]).length/ids.length;
+ return [()=>`<path d="M138 74h58l6 72h-70Z" fill="#fff"/><path d="M138 74q29-14 58 0l-3 14h-52Z" fill="#cfdcf0"/><text x="167" y="122" text-anchor="middle" font-size="17" font-weight="700" fill="#d8412f">Flour</text><path d="M214 128h34l4 18h-42Z" fill="#d8412f"/><path d="M208 122h46v7h-46Z" fill="#fff"/>`,
+ ()=>{const h=26+g*44;return `<path d="M148 ${144-h}h64v${h-6}q0 6-6 6h-52q-6 0-6-6Z" fill="#f6dfb4"/>${[[160,12],[196,18],[176,24],[166,36],[200,42],[184,54]].filter(p=>p[1]<h-6).map(p=>`<circle cx="${p[0]}" cy="${144-p[1]}" r="4" fill="#fff"/>`).join('')}<path d="M144 66h72v72q0 10-10 10h-52q-10 0-10-10Z" fill="#fff" opacity=".22"/><path d="M144 66h72v72q0 10-10 10h-52q-10 0-10-10Z" fill="none" stroke="#fff" stroke-width="4"/>${S.t['s1-1']?'<path d="M142 114h76v7h-76Z" fill="#d8412f"/>':''}`},
+ ()=>`<path d="m206 100 26-52" stroke="#d9a25f" stroke-width="9" stroke-linecap="round"/>`+bowl(8+g*12),
+ ()=>`<path d="M160 100C164 70 ${168-g*4} ${74-g*22} 180 ${66-g*22}s18 26 22 56Z" fill="#f6dfb4"/>`+bowl(16+g*6),
+ ()=>bowl(24+g*22),
+ ()=>`<ellipse cx="180" cy="${122-g*8}" rx="${72-g*16}" ry="${24+g*10}" fill="#f6dfb4"/><path d="M${140+g*6} ${112-g*12}q16-14 40-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ ()=>`<circle cx="180" cy="50" r="22" fill="#ffe9a8"/><circle cx="189" cy="44" r="19" fill="#1f4e9e"/><g fill="#fff"><circle cx="128" cy="30" r="2.500"/><circle cx="232" cy="46" r="2.500"/><circle cx="146" cy="58" r="2"/></g>`+bowl(18,S.t['s6-2']),
+ ()=>`${S.t.b1?steam(178,S.t.b4?66:60):''}${S.t.b3?'<path d="M134 104c0-30 22-40 46-40s46 10 46 40Z" fill="'+(S.t.b4?'#cf7a34':'#f6dfb4')+'"/>':''}<path d="M124 100h112v36q0 12-14 12h-84q-14 0-14-12Z" fill="#d8412f"/><path d="M208 100h28v36q0 12-14 12h-20q6-20 6-48Z" fill="#a92c1e"/><path d="M110 108h14v12h-14zM236 108h14v12h-14z" fill="#a92c1e"/>${S.t.b4?'':'<path d="M118 100c4-24 30-30 62-30s58 6 62 30Z" fill="#e9604d"/><circle cx="180" cy="66" r="8" fill="#fff"/>'}`,
+ ()=>(S.t['s8-0']&&!S.t['s8-1']?steam(178,62):'')+bread(S.t['s8-1'])][n]()};
+const scene=n=>{const w=waitOf(n),nap=w&&w.head.startsWith('Wait until');return `<path d="M-1000 146h2360v200h-2360Z" fill="#e0a766"/><path d="M-1000 146h2360v8h-2360Z" fill="#f3c88d"/>${mole(68,146,1,nap)}${paws(68,148)}<g>${prop(n)}</g>${bird(300,148,1.15)}`};
+const lines=[
+[["I'm Morris. I dig for a living, so trust me: lay out your tools first."],["I'm Pip! I'll guard the flour. I may ask for a crumb later."]],
+[["My eyes are tiny, so I use the rubber band. At twice that height, the starter is ready."],["Bubbles! It's alive! In a good way."]],
+[["Sticky paws are normal. Wet them, and the dough lets go."],["Don't forget the salt! I have a bird brain, and even I remember."]],
+[["Pull it up slowly, like a worm from the garden. Sorry. Lunch habit."],["Pull, fold, turn! Four sides, then we rest our wings."]],
+[["My favourite part: a long nap somewhere warm and dark."],["Give the bowl a little wiggle. If it jiggles like jelly, that's a good sign."]],
+[["Gentle paws. We want to keep all those bubbles inside."],["Round and snug, like a nest."]],
+[["Cold, dark and quiet. The dough sleeps the way I do underground."],["Good night, dough! I'm the early bird, so I'll see you in the morning."]],
+[["That pot is very hot, Elisa. Gloves on, every single time."],["It smells wonderful! I'm staying over here, away from the heat."]],
+[["Waiting is the hardest part. I'm sitting on my paws."],["Listen closely. A cooling crust can crackle. It's singing, like me!"]]];
+const cheers=[["pip","Tweet! Well done, Elisa!"],["morris","Lovely work. I couldn't dig it more."],["pip","One step closer to toast!"],["morris","I can almost smell the bread from here."],["pip","You're on a roll. A bread roll!"],["morris","Steady and calm. That's the mole way."]];
+let cheer=0,fed=0;
+const say=(who,text,hop=true)=>{for(const b of app.querySelectorAll('.say')){b.className='say '+who;b.innerHTML=`<b>${who==='pip'?'Pip':'Morris'}</b>${text}`}
+ if(hop)for(const g of app.querySelectorAll(`[data-who=${who}]`)){g.classList.remove('hop');g.getBoundingClientRect();g.classList.add('hop')}
+ stick()};
+// The small strip takes over exactly when the big picture has scrolled up to its size
+const stick=()=>{const m=document.getElementById('mini');if(m)m.classList.toggle('on',document.getElementById('scene').getBoundingClientRect().bottom<=m.offsetHeight)};
+let asleep=false;
+const napping=n=>!!waitOf(n)?.head.startsWith('Wait until');
+const redraw=()=>{asleep=napping(view);const h=scene(view);for(const x of app.querySelectorAll('.scene'))x.innerHTML=h};
+const poke=who=>{const i=who==='pip'?1:0;
+ if(typeof view==='number')say(who,lines[view][i][0]);
+ else say(who,view==='end'?(i?'Best loaf in the whole garden!':'I would dig a tunnel for this bread.'):(i?"Hello, Elisa! I'm Pip. Shall we bake?":"Hello, Elisa. I'm Morris. I came up for the bread."))};
+const feast=()=>`<path d="M-1000 146h2360v200h-2360Z" fill="#e0a766"/><path d="M-1000 146h2360v8h-2360Z" fill="#f3c88d"/>${mole(68,146)}${paws(68,148)}${[0,1,2,3,4,5].slice(fed).map(i=>`<g data-slice role="button" tabindex="0" aria-label="A slice of bread" style="cursor:pointer" transform="translate(${112+i*14} 0)"><path d="M0 146C-6 98 6 82 26 82s32 16 26 64Z" fill="#a8551f"/><path d="M5 143C0 102 10 88 26 88s26 14 21 55Z" fill="#fbe3b8"/><g fill="#e9c78c"><circle cx="18" cy="108" r="3"/><circle cx="32" cy="118" r="4"/><circle cx="18" cy="130" r="3"/></g></g>`).join('')}${bird(300,148,1.15)}${fed?`<g fill="#a8551f">${Array.from({length:fed*3},(_,i)=>`<circle cx="${i%2?250+i*5%80:30+i*11%80}" cy="${160+i*3%8}" r="2"/>`).join('')}</g>`:''}`;
+const feed=()=>{if(fed>5)return;const who=fed%2?'morris':'pip';fed++;document.getElementById('scene').innerHTML=feast();
+ say(who,fed===6?'All gone! Shall we bake another one, Elisa?':[,'Crunchy! May I have another?','Mmm. Soft in the middle, like good soil.','Crumbs everywhere! Perfect.','I need a bigger tunnel for this belly.','Tweet! Is there any butter?'][fed])};
+
+// Starburst rewards: a small one for each tick, a big one for a finished phase
+const fx=document.getElementById('fx'),calm=matchMedia('(prefers-reduced-motion:reduce)'),yays=['Yay, Elisa!','Tweet!','Super, Elisa!','Woohoo!','Go, Elisa!','Yum!'];
+const burst=(x,y,word,big)=>{if(calm.matches||!fx.animate)return;
+ const n=big?34:12,cols=['#f7bf3c','#ee6331','#d8412f','#5b8bd6','#f59aa5'];
+ for(let i=0;i<n;i++){
+  const a=i/n*Math.PI*2+Math.random()*.3,d=(big?110:48)+Math.random()*(big?120:34),z=(big?16:12)+Math.random()*12,el=document.createElement('i');
+  el.innerHTML=`<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="display:block"><path fill="${cols[i%5]}" d="M12 0 15 8.500 24 9 17 14.700 19.500 24 12 18.700 4.500 24 7 14.700 0 9 9 8.500Z"/></svg>`;
+  fx.append(el);
+  const p=(k,fall,s,o)=>({transform:`translate(${x-z/2+Math.cos(a)*d*k}px,${y-z/2+Math.sin(a)*d*k+fall}px) rotate(${k*200}deg) scale(${s})`,opacity:o});
+  el.animate([{...p(0,0,.4,1),easing:'cubic-bezier(.1,.7,.3,1)'},{...p(.9,0,1.3,1),offset:.55,easing:'ease-in'},p(1,big?90:26,.4,0)],{duration:(big?1500:950)+Math.random()*250,fill:'both'}).onfinish=()=>el.remove();
+ }
+ const w=document.createElement('b');w.textContent=word;if(big)w.className='big';fx.append(w);
+ const W=w.offsetWidth,l=Math.max(12,Math.min(innerWidth-W-12,big?(innerWidth-W)/2:x+22)),t=Math.max(60,y-(big?30:34));
+ const q=(dy,s,o)=>({transform:`translate(${l}px,${t+dy}px) rotate(-5deg) scale(${s})`,opacity:o});
+ w.animate([q(14,.3,0),{...q(-4,1.2,1),offset:.2},{...q(-8,1,1),offset:.7},q(-34,1,0)],{duration:big?1900:1100,fill:'both'}).onfinish=()=>w.remove()};
+
+// Times
+const clock=ms=>{const d=new Date(ms),a=new Date(),k=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),n=Math.round((k(d)-k(a))/864e5);
+ return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(n===0?'':n===1?' tomorrow':n===-1?' yesterday':' on '+d.toLocaleDateString('en',{weekday:'long'}))};
+const span=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),h=Math.floor(m/60);return (h?h+' h ':'')+(m%60||!h?m%60+' min':'')};
+const info=(id,a,b)=>{const t=S.t[id];if(!(t>1))return null;const s=t+a*6e4,e=t+(b||a)*6e4,now=Date.now();
+ return now<s?{head:`Wait until ${clock(s)}`,sub:`${span(s-now)} to go.`+(b?` The latest is about ${clock(e)}.`:'')+' This page can\'t ring, so set an alarm on your phone.'}
+ :b&&now<e?{head:'Check it now',sub:`It could be ready any time until about ${clock(e)}.`}
+ :{head:'The wait is over',sub:`It ended at ${clock(e)}. Go on with the next step.`}};
+const waitOf=n=>{const p=P[n];if(p.from)return info(...p.from);
+ for(let i=p.s.length-1;i>=0;i--)if(S.t[p.s[i][0]])return p.s[i][2]?info(p.s[i][0],p.s[i][2],p.s[i][3]):null;return null};
+const paint=()=>{
+ for(const el of app.querySelectorAll('.wait[data-id]')){
+  const {id,a,b}=el.dataset,i=info(id,+a,+b),k=el.dataset.k;
+  const next=k&&S.t[k];
+  const html=i&&!next?`<b>${i.head}</b><small>${i.sub}</small><button type="button" data-early="${id}">I started 5 minutes earlier</button>`:(el.dataset.from&&!i?'<b>Wait 5–8 hours</b><small>Count from when the starter went into the dough.</small>':'');
+  if(el.innerHTML!==html){if(!el.contains(document.activeElement)||!html)el.innerHTML=html;else{el.querySelector('b').textContent=i.head;el.querySelector('small').textContent=i.sub}}
+ }
+ if(typeof view==='number'&&asleep!==napping(view))redraw();
+ const nw=document.getElementById('nowwait');if(nw){const w=waitOf(S.at);nw.textContent=w?`${w.head}. ${w.sub}`:P[S.at].d}
+};
+
+const loaf=()=>{const a=loafSvg.indexOf('<path d="M62 212',loafSvg.indexOf('</defs>'));return loafSvg.slice(0,a)+'<path d="M50 170h130v46H50Z" fill="#544a66"/>'+mole(120,148,1.75)+loafSvg.slice(a).replace('</svg>',bird(292,56,1.45)+'</svg>')};
+const home=()=>`<header class="hero"><div class="in"><h1 tabindex="-1">Elisa's first sourdough loaf</h1><p>Bake along with Morris the mole and Pip the robin. They love bread.</p><div class="say morris" id="say" aria-live="polite"><b>Morris</b>${begun()?"Welcome back, Elisa. The bread missed you.":"Hello, Elisa. I came up for the bread. Tap us, we like to talk!"}</div>${loaf()}</div></header>
+<main class="in"><section class="now"><h2>${begun()?`Elisa, you're at: ${P[S.at].t}`:'Ready to start, Elisa?'}</h2><p ${begun()?'id="nowwait"':''}>Start in the morning, so the dough can rise during the day.</p><button class="go" data-go="${S.at}">${begun()?'Continue':'Start'}</button>${can?'':'<p class="warn">This browser is not letting the page save your place. Try opening the link in Safari or Chrome, not in a private window.</p>'}</section>
+<h2>All phases</h2><ol>${P.map((p,n)=>`<li><button data-go="${n}" class="${S.done[n]?'done':''} ${n===S.at&&begun()?'cur':''}"><i>${S.done[n]?'✓':n||'•'}</i><span>${p.t}<small>${S.done[n]?'Done':p.d}</small></span></button></li>`).join('')}</ol>
+<h2>If something goes wrong</h2><dl><dt>Sticky dough</dt><dd>Wet your hands instead of adding flour.</dd><dt>Dense, heavy loaf</dt><dd>The starter was weak or the dough didn't rise long enough. Give it more time next time.</dd><dt>Flat, spread-out loaf</dt><dd>It probably rose too long. Shorten the rise next time.</dd></dl>
+${begun()?'<p class="foot"><button data-reset>Start a new loaf</button></p>':''}</main>`;
+
+const step=n=>{const p=P[n];return `<header class="top"><div class="in"><div><span class="who">Elisa's sourdough<small>${n?`Phase ${n} of ${last}`:name(0)}</small></span><button data-home>All phases</button></div><div class="bar" aria-hidden="true">${P.slice(1).map((_,i)=>`<b class="${i<n?'on':''}"></b>`).join('')}</div><div class="say morris" id="say" aria-live="polite"><b>Morris</b>${hello?'Welcome back, Elisa. This is where you stopped.':lines[n][0][0]}</div><svg class="scene" id="scene" viewBox="0 20 360 146">${scene(n)}</svg></div></header>
+<div id="mini"><div class="in"><div class="say morris"><b>Morris</b>${hello?'Welcome back, Elisa. This is where you stopped.':lines[n][0][0]}</div><svg class="scene" viewBox="0 20 360 146">${scene(n)}</svg></div></div>
+<main class="in step">
+<h1 tabindex="-1">${p.t}</h1><p class="time">${p.d}</p>${p.h?`<p class="hot">${p.h}</p>`:''}
+${p.from?`<div class="wait" data-from="1" data-id="${p.from[0]}" data-a="${p.from[1]}" data-b="${p.from[2]}"></div>`:''}
+${p.s.map(([id,x,a,b],i)=>`<label><input type="checkbox" id="${id}" ${S.t[id]?'checked':''}><span>${x}</span></label>${a?`<div class="wait" data-id="${id}" data-a="${a}" data-b="${b||0}" data-k="${p.s[i+1]?.[0]||''}"></div>`:''}`).join('')}
+<p class="ready"><b>Go on when:</b>${p.r}</p><p class="why"><b>Why you do this</b>${p.w}</p></main>
+<nav><div class="in">${n?`<button data-go="${n-1}">Back</button>`:''}<button class="go" data-next="${n}">${n===last?'Finish':'Done, next phase'}</button></div></nav>`};
+
+const fin=()=>`<header class="hero"><div class="in"><h1 tabindex="-1">You baked bread, Elisa!</h1><p>Well done. Keep feeding the starter once a week, and it will be ready for the next loaf.</p><div class="say pip" id="say" aria-live="polite"><b>Pip</b>We're hungry! Tap the bread to share it with us.</div><svg class="scene" id="scene" viewBox="0 20 360 146">${feast()}</svg></div></header><main class="in"><section class="now"><p class="hint">Cartoon animals only: real birds do better with seeds, and raw dough is dangerous for birds and pets.</p><button class="go" data-reset>Start a new loaf</button></section><p class="foot"><button data-home>All phases</button></p></main>`;
+
+const hash=()=>view==='home'?'#overview':view==='end'?'#finished':'#phase-'+view;
+const show=(v,quiet)=>{view=v;app.innerHTML=v==='home'?home():v==='end'?fin():step(v);paint();if(location.hash!==hash())location.hash=hash();if(!quiet){scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true})}stick()};
+const parse=()=>{const m=/^#phase-(\d+)$/.exec(location.hash);return m&&P[m[1]]?+m[1]:location.hash==='#finished'?'end':'home'};
+const go=v=>{hello=false;fed=0;show(v)};
+
+app.addEventListener('change',e=>{const id=e.target.id;if(!id)return;if(e.target.checked)S.t[id]=Date.now();else delete S.t[id];
+ if(typeof view==='number'&&!S.done[view])S.at=view;save();paint();
+ if(typeof view==='number'){redraw();if(e.target.checked){const c=cheers[cheer++%cheers.length];say(...c);
+  const q=e.target.getBoundingClientRect(),all=P[view].s.every(x=>S.t[x[0]]);
+  if(all)burst(innerWidth/2,innerHeight*.45,view?'Well done, Elisa!':'All ready, Elisa!',true);
+  else burst(q.left+q.width/2,q.top+q.height/2,yays[cheer%yays.length])}}});
+const touch=e=>{const w=e.target.closest('[data-who]');if(w){poke(w.dataset.who);return 1}if(e.target.closest('[data-slice]')){feed();return 1}};
+app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&touch(e))e.preventDefault()});
+app.addEventListener('click',e=>{if(touch(e))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){const n=+d.go;if(n>S.at&&!S.done[n]&&S.done[n-1]){S.at=n;save()}go(n)}
+ else if('home' in d)go('home');
+ else if(d.next){const n=+d.next;S.done[n]=1;if(n===last){S.end=1;save();go('end');burst(innerWidth/2,innerHeight*.4,'You did it, Elisa!',true)}else{S.at=Math.max(S.at,n+1);save();go(n+1)}}
+ else if(d.early){S.t[d.early]-=3e5;save();paint()}
+ else if('reset' in d){if(b.dataset.sure){S={at:0,t:{},done:{}};save();go('home')}else{b.dataset.sure=1;b.textContent='Tap again to clear all ticks'}}});
+addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);
+addEventListener('hashchange',()=>{const v=parse();if(v!==view)go(v)});
+document.addEventListener('visibilitychange',paint);setInterval(paint,15000);
+
+const boot=d=>{if(d?.S){S=d.S;save();return show(d.view,true)}
+ if(S.end)return show('end',true);
+ if(begun()){hello=true;return show(S.at,true)}
+ const v=parse();show(v==='end'?'home':v,true)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
